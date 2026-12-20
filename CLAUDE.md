@@ -1,0 +1,58 @@
+@AGENTS.md
+
+# Mint Kitchen website
+
+New website for **Mint Kitchen**, replacing the old Webador site at https://www.mint-kitchen.com/.
+Every agent working in this repo should read this file first.
+
+## The business (source of truth until the owner says otherwise)
+
+- Takeout-only **South Indian and Sri Lankan** restaurant in Charlottesville, VA.
+- Address: 221 Carlton Road, Suite 1, Charlottesville, VA 22902
+- Phone: (434) 229-6121
+- Email: mintkitchen25@gmail.com
+- Hours (takeout):
+  - Thursday 5:30 pm – 8:30 pm
+  - Friday 5:00 pm – 8:00 pm (**Dosa Night**)
+  - Saturday 12:00 pm – 7:30 pm
+  - Closed Sunday – Wednesday
+- Online ordering (keep these, we do not build our own ordering):
+  - Pickup (Square): https://mint-kitchen.square.site
+  - Delivery (DoorDash): https://www.doordash.com/store/mint-kitchen-charlottesville-charlottesville-35277102/75080747/
+- Instagram: https://instagram.com/mint_kitchen_25
+- Catering: offered; the old site listed ~37 dishes with no prices and no request form.
+- Tone: warm, welcoming, proud of tradition ("every dish crafted with care").
+
+Business facts live in `src/data/` as typed data, never hard-coded in components.
+Do not invent prices, dishes, hours, reviews or awards. If something is unknown, leave a clear `TODO(owner)` comment.
+
+## Stack
+
+- Next.js (App Router, TypeScript, Tailwind CSS v4), npm.
+- Hosted on **Cloudflare Workers** via `@opennextjs/cloudflare` (config: `wrangler.jsonc`, `open-next.config.ts`).
+- Do **not** use `export const runtime = "edge"`; it is not supported by the adapter.
+- Commands:
+  - `npm run dev` – local dev
+  - `npm run build` – Next.js build (also used by the Cloudflare build)
+  - `npm run preview` – build and run in the Cloudflare Workers runtime locally
+  - `npm run deploy` – build and deploy to Cloudflare (normally CI does this)
+  - `npm run lint`
+
+## Goals for the new site
+
+1. Mobile-first; most visitors are on phones looking for hours and "Order now".
+2. Order Pickup / Order Delivery buttons visible on every page.
+3. Real menu page (with a Dosa Night section) and a catering page with an inquiry form.
+4. Hours, address, map link and tap-to-call everywhere it helps.
+5. Fast (Lighthouse 95+), accessible (WCAG AA), good local SEO (Restaurant JSON-LD, sitemap, Open Graph).
+
+## How we work (agents)
+
+- `main` is production. Every change goes on a branch and a pull request; Cloudflare gives each PR a preview URL.
+- One agent per area, each on its own branch, avoiding overlapping files:
+  - design system & layout (`src/app/layout.tsx`, `src/components/ui/*`, `globals.css`)
+  - content & data (`src/data/*`, menu/catering pages)
+  - forms (`src/app/contact/*`, `src/app/catering/*` form, server actions)
+  - SEO (`src/app/sitemap.ts`, `robots.ts`, metadata, JSON-LD)
+- Run `npm run lint` and `npm run build` before opening a PR.
+- Secrets go in Cloudflare (dashboard or `wrangler secret put`) and `.dev.vars` locally, never in git.
