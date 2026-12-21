@@ -35,8 +35,8 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
   - `npm run dev` – local dev
   - `npm run build` – Next.js build (also used by the Cloudflare build)
   - `npm run preview` – build and run in the Cloudflare Workers runtime locally
-  - `npm run deploy` – build and deploy to Cloudflare (Workers Builds runs this on `main`)
-  - `npm run deploy:preview` – build and upload a preview (Workers Builds runs this on PR branches)
+  - `npm run deploy` – build and deploy to Cloudflare (only at launch; see below)
+  - `npm run deploy:preview` – build and upload a Cloudflare preview (not used until launch)
   - `npm run lint`
 
 ## Goals for the new site
@@ -49,7 +49,13 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
 
 ## How we work (agents)
 
-- `main` is production. Every change goes on a branch and a pull request; Cloudflare gives each PR a preview URL.
+- **The site is not public yet.** Nothing is deployed; there are no workers.dev or preview URLs (`workers_dev` and
+  `preview_urls` are `false` in `wrangler.jsonc`). Do not deploy, re-enable those settings, or connect hosting unless the
+  user asks. Review work locally: `npm run dev` (http://localhost:3000), and `npm run preview` (http://localhost:8787)
+  to check it in the Cloudflare runtime.
+- Code lives on GitHub (`KaiDove1/mint-kitchen`). Every change goes on a branch and a pull request into `main`.
+- Launch (later, when the user says so): connect mint-kitchen.com as a custom domain, reconnect Workers Builds so pushes to
+  `main` deploy, then switch DNS away from Webador.
 - One agent per area, each on its own branch, avoiding overlapping files:
   - design system & layout (`src/app/layout.tsx`, `src/components/ui/*`, `globals.css`)
   - content & data (`src/data/*`, menu/catering pages)
