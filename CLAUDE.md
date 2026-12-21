@@ -35,7 +35,8 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
   - `npm run dev` – local dev
   - `npm run build` – Next.js build (also used by the Cloudflare build)
   - `npm run preview` – build and run in the Cloudflare Workers runtime locally
-  - `npm run deploy` – build and deploy to Cloudflare (normally CI does this)
+  - `npm run deploy` – build and deploy to Cloudflare (Workers Builds runs this on `main`)
+  - `npm run deploy:preview` – build and upload a preview (Workers Builds runs this on PR branches)
   - `npm run lint`
 
 ## Goals for the new site
