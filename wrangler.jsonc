@@ -4,6 +4,9 @@
   "name": "mint-kitchen",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // workers.dev URL stays on until mint-kitchen.com is connected; preview URLs power PR previews.
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
