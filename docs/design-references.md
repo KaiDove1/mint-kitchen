@@ -17,7 +17,7 @@ After looking at all five:
 - **Disliked:** Semma (too many images; the menu on the front page), Madras Dosa, Dishoom.
 
 Direction: a short homepage with a moving hero background, a small gallery strip, and order buttons.
-Keep the full menu on `/menu`, not on the homepage.
+No menu on the site (removed Dec 2026): link to the Square ordering page for the menu.
 
 ## Hoppers (London, Sri Lankan & South Indian)
 

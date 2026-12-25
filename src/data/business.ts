@@ -59,7 +59,6 @@ export const orderOptions = [
 ] as const;
 
 export const navigation = [
-  { href: "/menu", label: "Menu" },
   { href: "/catering", label: "Catering" },
   { href: "/contact", label: "Contact" },
 ] as const;

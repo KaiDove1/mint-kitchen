@@ -44,7 +44,7 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
 
 1. Mobile-first; most visitors are on phones looking for hours and "Order now".
 2. Order Pickup / Order Delivery buttons visible on every page.
-3. Real menu page (with a Dosa Night section) and a catering page with an inquiry form.
+3. No menu page (removed Dec 2026 at the user's request): the live menu and prices are on the Square ordering page. A catering page with an inquiry form.
 4. Hours, address, map link and tap-to-call everywhere it helps.
 5. Fast (Lighthouse 95+), accessible (WCAG AA), good local SEO (Restaurant JSON-LD, sitemap, Open Graph).
 

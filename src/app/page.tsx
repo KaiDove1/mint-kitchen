@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { DishMarquee } from "@/components/dish-marquee";
 import { DosaNightBadge } from "@/components/dosa-night-badge";
 import { OpenStatus } from "@/components/open-status";
@@ -14,7 +13,7 @@ import mangoLassi from "../../public/images/mango-lassi.jpg";
 import meduVada from "../../public/images/medu-vada.jpg";
 import spices from "../../public/images/spices.jpg";
 
-// Gallery strip. Names only describe what is in each photo. Full menu + prices: TODO(owner) via the content agent.
+// Gallery strip. Names only describe what is in each photo. The menu and prices live on the Square ordering page.
 const gallery = [
   { image: meduVada, name: "Medu Vada", alt: "Three golden medu vada on a plate with coconut and tomato chutneys" },
   { image: dosaPlate, name: "Dosa", alt: "A folded golden dosa on a white plate with bowls of coconut chutney, sambar and tomato chutney" },
@@ -107,8 +106,9 @@ export default function Home() {
                 <BagIcon />
                 Order for {dosaNight.day}
               </ButtonLink>
-              <ButtonLink href="/menu" variant="light">
-                See the menu
+              <ButtonLink href={links.orderDelivery} variant="light">
+                <ScooterIcon />
+                Get it delivered
               </ButtonLink>
             </div>
           </Container>
@@ -121,13 +121,14 @@ export default function Home() {
           <h2 id="gallery" className="text-3xl font-extrabold sm:text-5xl">
             From our kitchen
           </h2>
-          <Link
-            href="/menu"
+          {/* No menu page on the site: the live menu and prices are on the Square ordering page. */}
+          <a
+            href={links.orderPickup}
             className="group inline-flex items-center gap-2 font-semibold text-forest hover:underline"
           >
-            See the full menu
+            Browse the menu &amp; order
             <ArrowIcon className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          </a>
         </Container>
 
         {/* Swipeable on phones, four across on larger screens. */}
