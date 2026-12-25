@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DishMarquee } from "@/components/dish-marquee";
+import { DosaNightBadge } from "@/components/dosa-night-badge";
 import { OpenStatus } from "@/components/open-status";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -87,17 +89,18 @@ export default function Home() {
       {/* Dosa Night */}
       {dosaNight ? (
         <section aria-labelledby="dosa-night" className="bg-turmeric">
-          <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between md:py-12">
-            <div>
-              <p className="text-sm font-bold tracking-[0.14em] text-forest-deep/80 uppercase">
-                Every {dosaNight.day} · {dosaNight.display}
-              </p>
-              <h2 id="dosa-night" className="mt-1 text-3xl font-extrabold sm:text-4xl">
-                {dosaNight.day}s are Dosa Night.
-              </h2>
-              <p className="mt-2 max-w-xl text-lg text-forest-deep/85">
-                Golden, crisp dosas straight off the griddle, served with chutneys and sambar.
-              </p>
+          <Container className="flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between md:py-10">
+            <div className="flex items-center gap-5 sm:gap-7">
+              {/* Sticker that overlaps the photo above on larger screens. */}
+              <DosaNightBadge tone="forest" className="w-24 shrink-0 text-base sm:w-32 sm:text-lg md:-my-16 md:w-40 md:text-xl" />
+              <div>
+                <h2 id="dosa-night" className="text-3xl font-extrabold sm:text-4xl">
+                  {dosaNight.day}s are Dosa Night.
+                </h2>
+                <p className="mt-2 max-w-xl text-lg text-forest-deep/85">
+                  Golden, crisp dosas straight off the griddle, served with chutneys and sambar.
+                </p>
+              </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <ButtonLink href={links.orderPickup}>
@@ -113,7 +116,7 @@ export default function Home() {
       ) : null}
 
       {/* Gallery strip */}
-      <section aria-labelledby="gallery" className="py-16 md:py-20">
+      <section aria-labelledby="gallery" className="bg-kolam py-12 md:py-16">
         <Container className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <h2 id="gallery" className="text-3xl font-extrabold sm:text-5xl">
             From our kitchen
@@ -149,8 +152,10 @@ export default function Home() {
         </div>
       </section>
 
+      <DishMarquee />
+
       {/* Catering */}
-      <section aria-labelledby="catering" className="pb-16 md:pb-24">
+      <section aria-labelledby="catering" className="py-12 md:py-16">
         <Container>
           <div className="grid overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-line md:grid-cols-2">
             <div className="flex flex-col items-start justify-center gap-5 p-8 sm:p-12">

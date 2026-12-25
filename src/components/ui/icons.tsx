@@ -84,3 +84,11 @@ export function ArrowIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg {...common} className={className}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}

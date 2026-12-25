@@ -2,9 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { business, navigation } from "@/data/business";
 import logo from "../../public/images/logo.png";
-import { ButtonLink } from "./ui/button-link";
+import { OrderMenu } from "./order-menu";
 import { Container } from "./ui/container";
-import { BagIcon } from "./ui/icons";
 
 export function SiteHeader() {
   return (
@@ -32,10 +31,7 @@ export function SiteHeader() {
           ))}
           {/* Phones get the fixed order bar instead. */}
           <div className="ml-2 hidden md:block">
-            <ButtonLink href={business.links.orderPickup}>
-              <BagIcon />
-              Order now
-            </ButtonLink>
+            <OrderMenu />
           </div>
         </nav>
       </Container>

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { DishMarquee } from "@/components/dish-marquee";
 import { PageHeader } from "@/components/page-header";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { MailIcon, PhoneIcon } from "@/components/ui/icons";
 import { business } from "@/data/business";
 import { cateringMenu } from "@/data/catering";
+import curryParotta from "../../../public/images/curry-parotta.jpg";
+import dosaPlate from "../../../public/images/dosa-plate.jpg";
+import spices from "../../../public/images/spices.jpg";
 
 export const metadata: Metadata = {
   title: "Catering | Mint Kitchen",
@@ -15,10 +20,13 @@ export const metadata: Metadata = {
 const cateringEmail = `mailto:${business.email}?subject=${encodeURIComponent("Catering inquiry")}`;
 
 const steps = [
-  { title: "Pick your dishes", text: "Choose from the menu below. Mix South Indian and Sri Lankan as you like." },
-  { title: "Get in touch", text: "Call or email with your date, number of guests and the dishes you'd like." },
-  { title: "We confirm", text: "We'll go over quantities, pricing and pickup time with you." },
+  { title: "Pick your dishes", text: "Mix South Indian and Sri Lankan as you like." },
+  { title: "Get in touch", text: "Call or email with your date, guest count and dishes." },
+  { title: "We confirm", text: "We'll go over quantities, pricing and pickup time." },
 ];
+
+// Each group gets its own accent so the menu reads like a set of cards, not one long list.
+const accents = ["bg-turmeric", "bg-lime", "bg-forest text-white", "bg-turmeric-soft", "bg-lime-soft"];
 
 // The inquiry form comes later from the forms agent. Until then, people call or email.
 export default function CateringPage() {
@@ -26,11 +34,26 @@ export default function CateringPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Catering" title="Feeding a crowd? We cater.">
-        <p>
-          Biryanis, curries, Sri Lankan specialties and sweets for parties, offices and family gatherings.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
+      <PageHeader
+        eyebrow="Catering"
+        title="Feeding a crowd? We cater."
+        aside={
+          // A small fan of photos. Hidden on phones to keep the page short.
+          <div aria-hidden className="relative hidden h-64 md:block">
+            <div className="absolute top-6 left-2 w-40 rotate-[-8deg] rounded-xl bg-white p-2 shadow-lg ring-1 ring-line">
+              <Image src={curryParotta} alt="" placeholder="blur" sizes="160px" className="aspect-[3/4] rounded-lg object-cover" />
+            </div>
+            <div className="absolute top-0 left-1/2 z-10 w-44 -translate-x-1/2 rounded-xl bg-white p-2 shadow-xl ring-1 ring-line">
+              <Image src={dosaPlate} alt="" placeholder="blur" sizes="176px" className="aspect-[3/4] rounded-lg object-cover" />
+            </div>
+            <div className="absolute top-8 right-2 w-40 rotate-[7deg] rounded-xl bg-white p-2 shadow-lg ring-1 ring-line">
+              <Image src={spices} alt="" placeholder="blur" sizes="160px" className="aspect-[3/4] rounded-lg object-cover" />
+            </div>
+          </div>
+        }
+      >
+        <p>Biryanis, curries, Sri Lankan specialties and sweets for parties, offices and family gatherings.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
           <ButtonLink href={business.phone.href}>
             <PhoneIcon />
             Call {business.phone.display}
@@ -42,43 +65,30 @@ export default function CateringPage() {
         </div>
       </PageHeader>
 
-      {/* How it works */}
-      <section aria-labelledby="how" className="border-y border-line bg-white">
-        <Container className="py-12 md:py-14">
-          <h2 id="how" className="sr-only">
-            How catering works
-          </h2>
-          <ol className="grid gap-8 md:grid-cols-3">
-            {steps.map((step, i) => (
-              <li key={step.title} className="flex gap-4">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-bold text-forest-deep">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="text-lg font-bold">{step.title}</h3>
-                  <p className="mt-1 text-muted">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <DishMarquee tone="light" />
 
       {/* Menu */}
-      <section aria-labelledby="catering-menu" className="py-16 md:py-20">
+      <section aria-labelledby="catering-menu" className="py-12 md:py-16">
         <Container>
-          <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <h2 id="catering-menu" className="text-3xl font-extrabold sm:text-4xl">
               Catering menu
             </h2>
             <p className="text-muted">{dishCount} dishes · ask us about portions and pricing</p>
           </div>
 
-          <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {cateringMenu.map((group) => (
-              <div key={group.title}>
-                <h3 className="border-b-2 border-forest pb-2 text-xl font-bold">{group.title}</h3>
-                <ul className="mt-2 divide-y divide-line">
+          {/* Masonry columns, so short and long groups pack together without gaps. */}
+          <div className="gap-5 sm:columns-2 lg:columns-3">
+            {cateringMenu.map((group, i) => (
+              <div
+                key={group.title}
+                className="mb-5 break-inside-avoid overflow-hidden rounded-[var(--radius-card)] bg-white ring-1 ring-line"
+              >
+                <div className={`flex items-baseline justify-between px-6 py-4 ${accents[i % accents.length]}`}>
+                  <h3 className="text-xl font-extrabold text-inherit">{group.title}</h3>
+                  <span className="text-sm font-semibold opacity-80">{group.dishes.length}</span>
+                </div>
+                <ul className="divide-y divide-line px-6 py-2">
                   {group.dishes.map((dish) => (
                     <li key={dish} className="py-2.5 text-ink">
                       {dish}
@@ -87,27 +97,33 @@ export default function CateringPage() {
                 </ul>
               </div>
             ))}
-          </div>
-        </Container>
-      </section>
 
-      {/* Closing call to action */}
-      <section className="pb-16 md:pb-24">
-        <Container>
-          <div className="flex flex-col items-start gap-5 rounded-[var(--radius-card)] bg-forest-deep p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Planning an event?</h2>
-              <p className="mt-2 text-white/80">Tell us the date and how many people, and we&apos;ll help with the rest.</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <ButtonLink href={business.phone.href} variant="accent">
-                <PhoneIcon />
-                Call us
-              </ButtonLink>
-              <ButtonLink href={cateringEmail} variant="light">
-                <MailIcon />
-                Email us
-              </ButtonLink>
+            {/* How it works, as one more card in the flow */}
+            <div className="bg-kolam-light mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-forest-deep p-6 text-white">
+              <h3 className="text-xl font-extrabold text-white">How it works</h3>
+              <ol className="mt-4 flex flex-col gap-4">
+                {steps.map((step, n) => (
+                  <li key={step.title} className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lime font-display font-bold text-forest-deep">
+                      {n + 1}
+                    </span>
+                    <div>
+                      <p className="font-semibold">{step.title}</p>
+                      <p className="text-sm text-white/75">{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href={business.phone.href} variant="accent">
+                  <PhoneIcon />
+                  Call us
+                </ButtonLink>
+                <ButtonLink href={cateringEmail} variant="light">
+                  <MailIcon />
+                  Email us
+                </ButtonLink>
+              </div>
             </div>
           </div>
         </Container>
