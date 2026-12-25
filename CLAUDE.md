@@ -52,9 +52,11 @@ Design references (other restaurant sites to borrow ideas from, not copy): `docs
 
 ## How we work (agents)
 
-- **The site is not public yet.** Nothing is deployed; there are no workers.dev or preview URLs (`workers_dev` and
-  `preview_urls` are `false` in `wrangler.jsonc`). Do not deploy, re-enable those settings, or connect hosting unless the
-  user asks. Review work locally: `npm run dev` (http://localhost:3000), and `npm run preview` (http://localhost:8787)
+- **The site is not public yet.** The only deployed copy is a private preview for the owner at
+  https://mint-kitchen.mintkitchen-preview.workers.dev, behind Cloudflare Access (sign-in by emailed code; only
+  mintkitchen25@gmail.com and members of the Cloudflare account get in). `workers_dev` is `true` for that preview;
+  `preview_urls` stays `false`. Never remove Access, turn on preview URLs, or connect hosting unless the user asks.
+  Update the preview with `npm run deploy` only when the user asks. Review work locally: `npm run dev` (http://localhost:3000), and `npm run preview` (http://localhost:8787)
   to check it in the Cloudflare runtime.
 - Code lives on GitHub (`KaiDove1/mint-kitchen`). Every change goes on a branch and a pull request into `main`.
 - Launch (later, when the user says so): connect mint-kitchen.com as a custom domain, reconnect Workers Builds so pushes to

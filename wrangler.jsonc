@@ -4,9 +4,11 @@
   "name": "mint-kitchen",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // Not public yet: no workers.dev URL and no preview URLs. At launch, add mint-kitchen.com
-  // under "routes" (custom domain) and reconnect Workers Builds in the Cloudflare dashboard.
-  "workers_dev": false,
+  // Not public yet. The workers.dev URL (mint-kitchen.mintkitchen-preview.workers.dev) is a private
+  // preview for the owner: Cloudflare Access only lets in approved emails and the account's members.
+  // Never turn it on without Access. At launch, add mint-kitchen.com under "routes" (custom domain)
+  // and reconnect Workers Builds in the Cloudflare dashboard.
+  "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": ".open-next/assets",
