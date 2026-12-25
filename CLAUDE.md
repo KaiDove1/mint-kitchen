@@ -19,8 +19,9 @@ Every agent working in this repo should read this file first.
 - Online ordering (keep these, we do not build our own ordering):
   - Pickup (Square): https://mint-kitchen.square.site
   - Delivery (DoorDash): https://www.doordash.com/store/mint-kitchen-charlottesville-charlottesville-35277102/75080747/
+  - Pickup on DoorDash: same DoorDash store link (the old site has it as a third button)
 - Instagram: https://instagram.com/mint_kitchen_25
-- Catering: offered; the old site listed ~37 dishes with no prices and no request form.
+- Catering: offered; 34 dishes, no prices and no request form yet. The list lives in `src/data/catering.ts`.
 - Tone: warm, welcoming, proud of tradition ("every dish crafted with care").
 
 Business facts live in `src/data/` as typed data, never hard-coded in components.
@@ -43,15 +44,19 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
 
 1. Mobile-first; most visitors are on phones looking for hours and "Order now".
 2. Order Pickup / Order Delivery buttons visible on every page.
-3. Real menu page (with a Dosa Night section) and a catering page with an inquiry form.
+3. No menu page (removed Dec 2026 at the user's request): the live menu and prices are on the Square ordering page. A catering page with an inquiry form.
 4. Hours, address, map link and tap-to-call everywhere it helps.
 5. Fast (Lighthouse 95+), accessible (WCAG AA), good local SEO (Restaurant JSON-LD, sitemap, Open Graph).
 
+Design references (other restaurant sites to borrow ideas from, not copy): `docs/design-references.md`.
+
 ## How we work (agents)
 
-- **The site is not public yet.** Nothing is deployed; there are no workers.dev or preview URLs (`workers_dev` and
-  `preview_urls` are `false` in `wrangler.jsonc`). Do not deploy, re-enable those settings, or connect hosting unless the
-  user asks. Review work locally: `npm run dev` (http://localhost:3000), and `npm run preview` (http://localhost:8787)
+- **The site is not public yet.** The only deployed copy is a private preview for the owner at
+  https://mint-kitchen.mintkitchen-preview.workers.dev, behind Cloudflare Access (sign-in by emailed code; only
+  mintkitchen25@gmail.com and members of the Cloudflare account get in). `workers_dev` is `true` for that preview;
+  `preview_urls` stays `false`. Never remove Access, turn on preview URLs, or connect hosting unless the user asks.
+  Update the preview with `npm run deploy` only when the user asks. Review work locally: `npm run dev` (http://localhost:3000), and `npm run preview` (http://localhost:8787)
   to check it in the Cloudflare runtime.
 - Code lives on GitHub (`KaiDove1/mint-kitchen`). Every change goes on a branch and a pull request into `main`.
 - Launch (later, when the user says so): connect mint-kitchen.com as a custom domain, reconnect Workers Builds so pushes to
