@@ -42,11 +42,21 @@ export const business = {
     orderPickup: "https://mint-kitchen.square.site",
     orderDelivery:
       "https://www.doordash.com/store/mint-kitchen-charlottesville-charlottesville-35277102/75080747/",
+    // Same DoorDash store page; customers switch it to pickup there (the old site links it the same way).
+    orderDoorDashPickup:
+      "https://www.doordash.com/store/mint-kitchen-charlottesville-charlottesville-35277102/75080747/",
     instagram: "https://instagram.com/mint_kitchen_25",
     instagramHandle: "@mint_kitchen_25",
     maps: "https://www.google.com/maps/search/?api=1&query=221+Carlton+Road+Suite+1+Charlottesville+VA+22902",
   },
 } as const;
+
+/** The three ways to order, in the order the old site shows them. */
+export const orderOptions = [
+  { id: "pickup", label: "Order pickup", via: "Square", href: business.links.orderPickup },
+  { id: "delivery", label: "Order delivery", via: "DoorDash", href: business.links.orderDelivery },
+  { id: "doordash-pickup", label: "Pickup on DoorDash", via: "DoorDash", href: business.links.orderDoorDashPickup },
+] as const;
 
 export const navigation = [
   { href: "/menu", label: "Menu" },

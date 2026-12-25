@@ -23,6 +23,18 @@
   --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1.75rem;
+
+  /* Slow drift for the homepage hero photo (a stand-in for a video). Use with motion-safe:. */
+  --animate-hero-drift: hero-drift 28s ease-in-out infinite alternate;
+
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.06) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.18) translate3d(-3%, -3%, 0);
+    }
+  }
 }
 
 @layer base {

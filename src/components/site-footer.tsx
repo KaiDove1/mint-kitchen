@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { business, navigation } from "@/data/business";
+import { business, navigation, orderOptions } from "@/data/business";
 import { HoursList } from "./hours-list";
 import { Container } from "./ui/container";
 import { InstagramIcon, MailIcon, PhoneIcon, PinIcon } from "./ui/icons";
@@ -16,20 +16,16 @@ export function SiteFooter() {
           <p className="max-w-xs text-white/75">
             South Indian and Sri Lankan cooking for takeout in Charlottesville.
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={links.orderPickup}
-              className="inline-flex min-h-11 items-center rounded-full bg-lime px-5 font-semibold text-forest-deep hover:bg-[#9fc12a]"
-            >
-              Order pickup
-            </a>
-            <a
-              href={links.orderDelivery}
-              className="inline-flex min-h-11 items-center rounded-full border-2 border-white/40 px-5 font-semibold hover:border-white"
-            >
-              Order delivery
-            </a>
-          </div>
+          <ul className="flex flex-col gap-2 pt-2">
+            {orderOptions.map((option) => (
+              <li key={option.id}>
+                <a href={option.href} className="font-semibold text-white hover:text-lime hover:underline">
+                  {option.label}
+                </a>
+                <span className="text-white/60"> · {option.via}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>

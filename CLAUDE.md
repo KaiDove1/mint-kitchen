@@ -19,8 +19,9 @@ Every agent working in this repo should read this file first.
 - Online ordering (keep these, we do not build our own ordering):
   - Pickup (Square): https://mint-kitchen.square.site
   - Delivery (DoorDash): https://www.doordash.com/store/mint-kitchen-charlottesville-charlottesville-35277102/75080747/
+  - Pickup on DoorDash: same DoorDash store link (the old site has it as a third button)
 - Instagram: https://instagram.com/mint_kitchen_25
-- Catering: offered; the old site listed ~37 dishes with no prices and no request form.
+- Catering: offered; 34 dishes, no prices and no request form yet. The list lives in `src/data/catering.ts`.
 - Tone: warm, welcoming, proud of tradition ("every dish crafted with care").
 
 Business facts live in `src/data/` as typed data, never hard-coded in components.
@@ -46,6 +47,8 @@ Do not invent prices, dishes, hours, reviews or awards. If something is unknown,
 3. Real menu page (with a Dosa Night section) and a catering page with an inquiry form.
 4. Hours, address, map link and tap-to-call everywhere it helps.
 5. Fast (Lighthouse 95+), accessible (WCAG AA), good local SEO (Restaurant JSON-LD, sitemap, Open Graph).
+
+Design references (other restaurant sites to borrow ideas from, not copy): `docs/design-references.md`.
 
 ## How we work (agents)
 
